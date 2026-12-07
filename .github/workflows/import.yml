@@ -1,0 +1,15 @@
+name: Import Large File
+on: workflow_dispatch
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download and commit file
+        run: |
+          curl -L "PASTE_YOUR_DIRECT_LINK_HERE" -o myfile.zip
+          git config user.name "github-actions"
+          git config user.email "github-actions@github.com"
+          git add myfile.zip
+          git commit -m "Add zip file"
+          git push
